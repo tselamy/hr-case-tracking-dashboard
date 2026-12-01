@@ -1,4 +1,114 @@
 # hr-case-tracking-dashboard
 Power BI dashboard for HR case tracking: star-schema model, DAX measures, dynamic row-level security, and data-quality checks. Fictional data.
 
-
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "hideSelection": true,
+  "formatter": {
+    "elmType": "div",
+    "style": {
+      "display": "flex",
+      "flex-direction": "column",
+      "width": "100%",
+      "box-sizing": "border-box",
+      "padding": "10px 12px",
+      "border-left": "=if([$Priority] == 'High', '4px solid #d13438', if([$Priority] == 'Low', '4px solid #8a8886', '4px solid #0078d4'))"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "style": { "display": "flex", "justify-content": "space-between", "align-items": "center", "margin-bottom": "2px" },
+        "children": [
+          {
+            "elmType": "span",
+            "txtContent": "[$ReqID]",
+            "style": { "font-size": "11px", "font-weight": "600", "color": "#605e5c" }
+          },
+          {
+            "elmType": "span",
+            "txtContent": "[$Release]",
+            "style": {
+              "display": "=if([$Release] == '', 'none', 'inline-block')",
+              "font-size": "10px", "font-weight": "600", "padding": "1px 6px", "border-radius": "3px",
+              "background-color": "=if([$Release] == 'MVP', '#dff6dd', '#f3f2f1')",
+              "color": "=if([$Release] == 'MVP', '#107c10', '#605e5c')"
+            }
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "txtContent": "[$Title]",
+        "style": { "font-size": "14px", "font-weight": "600", "color": "#201f1e", "white-space": "normal", "margin-bottom": "8px" }
+      },
+      {
+        "elmType": "div",
+        "style": { "display": "flex", "flex-wrap": "wrap", "margin-bottom": "6px" },
+        "children": [
+          {
+            "elmType": "span",
+            "txtContent": "[$Epic]",
+            "style": { "font-size": "11px", "background-color": "#f3f2f1", "color": "#323130", "padding": "2px 8px", "border-radius": "10px", "margin": "0 4px 4px 0" }
+          },
+          {
+            "elmType": "span",
+            "txtContent": "[$Validationstatus]",
+            "style": {
+              "display": "=if([$Validationstatus] == '', 'none', 'inline-block')",
+              "font-size": "11px", "padding": "2px 8px", "border-radius": "10px", "margin": "0 4px 4px 0",
+              "background-color": "=if([$Validationstatus] == 'Needs a decision', '#fff4ce', if([$Validationstatus] == 'Not defined yet', '#fde7e9', if([$Validationstatus] == 'Validated', '#dff6dd', '#deecf9')))",
+              "color": "=if([$Validationstatus] == 'Needs a decision', '#8a5300', if([$Validationstatus] == 'Not defined yet', '#a4262c', if([$Validationstatus] == 'Validated', '#107c10', '#004578')))"
+            }
+          }
+        ]
+      },
+      {
+        "elmType": "div",
+        "txtContent": "='❓ ' + [$Openquestions]",
+        "style": {
+          "display": "=if([$Openquestions] == '', 'none', 'block')",
+          "font-size": "11px", "color": "#8a5300", "margin-bottom": "6px", "white-space": "normal"
+        }
+      },
+      {
+        "elmType": "div",
+        "style": { "border-top": "1px solid #edebe9", "margin": "2px 0 8px 0" }
+      },
+      {
+        "elmType": "div",
+        "style": { "display": "flex", "justify-content": "space-between", "align-items": "center" },
+        "children": [
+          {
+            "elmType": "span",
+            "txtContent": "=if([$AssignedTo.title] == '', 'Unassigned', [$AssignedTo.title])",
+            "style": { "font-size": "12px", "color": "=if([$AssignedTo.title] == '', '#a19f9d', '#323130')" }
+          },
+          {
+            "elmType": "div",
+            "style": { "display": "flex", "align-items": "center" },
+            "children": [
+              {
+                "elmType": "span",
+                "txtContent": "[$Sprint]",
+                "style": {
+                  "display": "=if([$Sprint] == '', 'none', 'inline-block')",
+                  "font-size": "11px", "color": "#605e5c", "margin-right": "6px"
+                }
+              },
+              {
+                "elmType": "span",
+                "txtContent": "[$Priority]",
+                "style": {
+                  "display": "=if([$Priority] == '', 'none', 'inline-block')",
+                  "font-size": "11px", "padding": "2px 8px", "border-radius": "10px",
+                  "background-color": "=if([$Priority] == 'High', '#fde7e9', if([$Priority] == 'Low', '#f3f2f1', '#deecf9'))",
+                  "color": "=if([$Priority] == 'High', '#a4262c', if([$Priority] == 'Low', '#605e5c', '#004578'))"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
