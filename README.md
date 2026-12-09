@@ -6,6 +6,9 @@
   "txtContent": "@currentField",
   "style": {
     "display": "=if(@currentField == '', 'none', 'inline-block')",
+    "height": "fit-content",
+    "align-self": "flex-start",
+    "white-space": "nowrap",
     "padding": "2px 10px",
     "border-radius": "12px",
     "font-size": "12px",
@@ -14,7 +17,6 @@
     "color": "=if(@currentField == 'Backlog', '#323130', if(@currentField == 'Ready', '#3b3a9e', if(@currentField == 'In Progress', '#004578', if(@currentField == 'Blocked', '#a4262c', if(@currentField == 'Ready for Review', '#8a5300', if(@currentField == 'Ready for Demo', '#5c2e91', if(@currentField == 'Done', '#107c10', '')))))))"
   }
 }
-
 
 
     
