@@ -1,15 +1,19 @@
 # hr-case-tracking-dashboard
 ----------------------------------------------------------------------------------------------------------------
-let
-    Source   = Excel.Workbook(Stg_TylerFiles{0}[Content], null, true),
-    Sheet    = Table.SelectRows(Source, each [Kind] = "Sheet"){0}[Data],
-    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),
-    Kept     = Table.SelectColumns(Promoted, {"Case Number", "Bureau", "Case Type", "Status", "Specialist Email", "Covering Specialist Email", "Reported On", "Proposal Date", "Reply Date", "Decision Date", "Closed Date", "Outcome", "Case Age"}, MissingField.UseNull),
-    Renamed  = Table.RenameColumns(Kept, {{"Case Number", "CaseNumber"}, {"Case Type", "CaseType"}, {"Status", "TylerStatus"}, {"Specialist Email", "SpecialistEmail"}, {"Covering Specialist Email", "CoveringEmail"}, {"Reported On", "DateReported"}, {"Proposal Date", "ProposalDate"}, {"Reply Date", "ReplyDate"}, {"Decision Date", "DecisionDate"}, {"Closed Date", "CloseDate"}, {"Case Age", "TylerCaseAge"}}),
-    Lowered  = Table.TransformColumns(Renamed, {{"SpecialistEmail", Text.Lower, type text}, {"CoveringEmail", Text.Lower, type text}}),
-    Typed    = Table.TransformColumnTypes(Lowered, {{"CaseNumber", type text}, {"Bureau", type text}, {"CaseType", type text}, {"TylerStatus", type text}, {"DateReported", type date}, {"ProposalDate", type date}, {"ReplyDate", type date}, {"DecisionDate", type date}, {"CloseDate", type date}, {"Outcome", type text}, {"TylerCaseAge", Int64.Type}}, "en-US")
-in
-    Typed
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "txtContent": "@currentField",
+  "style": {
+    "display": "=if(@currentField == '', 'none', 'inline-block')",
+    "padding": "2px 10px",
+    "border-radius": "12px",
+    "font-size": "12px",
+    "font-weight": "600",
+    "background-color": "=if(@currentField == 'Backlog', '#f3f2f1', if(@currentField == 'Ready', '#e8ebfa', if(@currentField == 'In Progress', '#deecf9', if(@currentField == 'Blocked', '#fde7e9', if(@currentField == 'Ready for Review', '#fff4ce', if(@currentField == 'Ready for Demo', '#f1e6fa', if(@currentField == 'Done', '#dff6dd', '')))))))",
+    "color": "=if(@currentField == 'Backlog', '#323130', if(@currentField == 'Ready', '#3b3a9e', if(@currentField == 'In Progress', '#004578', if(@currentField == 'Blocked', '#a4262c', if(@currentField == 'Ready for Review', '#8a5300', if(@currentField == 'Ready for Demo', '#5c2e91', if(@currentField == 'Done', '#107c10', '')))))))"
+  }
+}
 
 
 
