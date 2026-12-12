@@ -1,1 +1,1 @@
-concat('DRAFT – OHRM Tracking and Automation Priority Projects | Weekly CHCO Update as of ',formatDateTime(convertTimeZone(utcNow(),'UTC','Eastern Standard Time'),'M/d/yyyy'))
+concat('Draft of this week''s CHCO update is below. Fill in the red items, then copy into your email to Victoria, Adam, and Jared. Word version: ',body('Create_file')?['Name'],' in Documents > Weekly Status Reports.')
