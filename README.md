@@ -1,1 +1,4 @@
-and(contains(item(),'<!--S:Done|'),greaterOrEquals(last(split(item(),'|D:')),formatDateTime(addDays(convertTimeZone(utcNow(),'UTC','Eastern Standard Time'),-7),'yyyy-MM-dd')))
+contains(item(),'<!--S:In Progress|')
+
+
+or(contains(item(),'<!--S:Ready for Review|'),contains(item(),'<!--S:Ready for Demo|'))
