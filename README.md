@@ -1,1 +1,1 @@
-if(equals(triggerBody()?['Status']?['Value'], 'Done'), formatDateTime(convertTimeZone(utcNow(), 'UTC', 'Eastern Standard Time'), 'yyyy-MM-dd'), null)
+@or(and(equals(triggerBody()?['Status']?['Value'],'Done'),empty(triggerBody()?['CompletedDate'])),and(not(equals(triggerBody()?['Status']?['Value'],'Done')),not(empty(triggerBody()?['CompletedDate']))))
