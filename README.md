@@ -1,1 +1,3 @@
-xml(json(concat('{"r":{"z":1,"i":', string(body('Clean')), '}}')))
+contains(toLower(item()?['subject']),toLower(items('For_each_project')?['Keyword']))
+
+
