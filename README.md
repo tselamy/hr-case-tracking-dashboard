@@ -1,1 +1,1 @@
-concat('ACTION: Review the CHCO weekly update for ', formatDateTime(convertTimeZone(utcNow(), 'UTC', 'Eastern Standard Time'), 'M/d/yyyy'))
+concat('OHRM Tracking and Automation Priority Projects | Weekly CHCO Update as of ', formatDateTime(convertTimeZone(utcNow(), 'UTC', 'Eastern Standard Time'), 'M/d/yyyy'))
