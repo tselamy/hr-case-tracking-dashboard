@@ -1,1 +1,1 @@
-concat('AIMS_Priority Projects_Weekly Update_', formatDateTime(convertTimeZone(utcNow(), 'UTC', 'Eastern Standard Time'), 'MMddyyyy'), '.doc')
+concat('ACTION: Review the CHCO weekly update for ', formatDateTime(convertTimeZone(utcNow(), 'UTC', 'Eastern Standard Time'), 'M/d/yyyy'))
