@@ -1,1 +1,1 @@
-and(not(startsWith(item()?['subject'],'Canceled')),less(item()?['start'],utcNow()),or(contains(toLower(item()?['subject']),'demo'),contains(toLower(item()?['subject']),'walkthrough'),contains(toLower(item()?['subject']),'review')))
+and(not(startsWith(item()?['subject'],'Canceled')),greaterOrEquals(item()?['start'],utcNow()),contains(toLower(item()?['subject']),'demo'))
